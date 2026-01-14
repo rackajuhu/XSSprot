@@ -1,3 +1,9 @@
+/* ==============================
+     XSSprot - A small collection of JavaScript code that may fix some of the known XSS vulnerabilities.
+     Version - 0.2
+     Released - 01. 14. 26.
+     ============================== */
+
 (function () {
   "use strict";
 
@@ -16,6 +22,7 @@
       "=": "&#61;",
       "/": "&#47;"
     }[s]));
+    console.log("Function: HTML escaping has been loaded.");
 
   /* ==============================
      2. Safe text insertion
@@ -24,6 +31,7 @@
   window.safeText = function (el, text) {
     if (!(el instanceof Element)) return;
     el.textContent = text ?? "";
+    console.log("Function: Safe text insertion has been loaded.");
   };
 
   /* ==============================
@@ -60,6 +68,7 @@
         });
 
         walk(child);
+        console.log("Function: HTML sanitizer has been loaded.");
       });
     };
 
@@ -74,6 +83,7 @@
   window.safeHTML = function (el, html) {
     if (!(el instanceof Element)) return;
     el.innerHTML = sanitizeHTML(html);
+    console.log("Function: Safe HTML insertion has been loaded.");
   };
 
   /* ==============================
@@ -83,6 +93,7 @@
   window.safeURL = function (url) {
     try {
       const parsed = new URL(url, location.origin);
+      console.log("function: URL Sanitization has been loaded.");
       if (!["http:", "https:"].includes(parsed.protocol)) {
         return "about:blank";
       }
